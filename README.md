@@ -1,29 +1,37 @@
-# Kanraeh
+# Kanraeh: Offline Migraine & Hormone Companion
 
-Offline-first PCOS + migraine companion for Android. No cloud, no account, data encrypted on the phone.
-Native Kotlin + Jetpack Compose. One Gradle module (`app`) organised into self-contained packages ("modules").
+An offline, one-tap migraine and hormone companion for women with PCOS that turns logs into plain-language stories.
 
-## Run it (first time)
-1. Install **Android Studio** (current stable). Open it, choose **Open**, select this `Kanraeh` folder.
-2. Wait for **Gradle sync** (needs internet the first time; it downloads Gradle 8.7 and libraries). If it offers to upgrade Gradle/AGP/Kotlin, choose **Don't remind me** for now.
-3. On your Vivo: Settings > About phone > tap *Build number* 7 times > Settings > System > Developer options > turn on **USB debugging**.
-4. Plug the phone in by USB, accept the "Allow USB debugging" prompt, pick your phone at the top of Android Studio, press the green **Run** button.
-5. First launch: open **Me** and walk through *Permissions it needs* (overlay, usage access, notification access, battery, notifications) and **Vivo: keep Kanraeh running**.
+**Landing page:** https://kanraeh-landing.vercel.app · **Case study:** https://darshni-portfolio.pages.dev/projects/kanraeh · Android V1, sideloaded APK
 
-## Build a shareable APK
-Android Studio > **Build > Build Bundle(s) / APK(s) > Build APK(s)**. The file lands in `app/build/outputs/apk/debug/app-debug.apk`.
-Send it to a phone; the person must allow "Install unknown apps" once.
+## The problem
+Women with PCOS and migraines are asked to track attacks, cycle, mood, food, water, sleep and medicines. But the moments that matter most are when they are in pain and light-sensitive, and can't read or type. Skippable notifications get ignored, and cheerful messages feel fake. Without logged patterns, neither she nor her doctor can see what links hormones, habits and attacks.
 
-## Optional: online avatar creation
-Copy the two lines from `local.properties.example` into `local.properties` and fill `AVATAR_API_URL` / `AVATAR_API_KEY`,
-then adapt `avatar/AvatarCreation.kt > OnlineAvatarClient.generate()` to the provider you choose. Without them the avatar is built offline from the photo.
+## What it does
+- **One-tap logging** with four tabs: Today, My body, Patterns, Me
+- **Attack mode:** a full-screen view with seven labelled pain faces, a tappable head outline, undo and auto-close
+- **A small avatar companion** that walks in with one question and big answer buttons, instead of a skippable notification. It is gated by quiet hours, a daily cap and a back-off after three ignored prompts, and it stays still during an attack.
+- **Story Cards** that turn your own counts into timelines, with an expandable evidence panel
+- **Fully offline:** everything stays on the phone, encrypted
 
-## Knowledge base
-`app/src/main/assets/knowledge.json` is a PLACEHOLDER showing the format (`docs/KNOWLEDGE_FORMAT.md`).
-Send the real research content to Claude to get the real file, then in the app: **Me > Knowledge > Import knowledge file**. No rebuild needed.
+## Key decisions
+- **Principle-led design.** Fogg's behaviour model shaped one-tap logging and prompts timed to when she is able to answer. The Persuasive Systems Design categories shaped dialogue, credibility and restraint.
+- **Offline by design:** Room with SQLCipher, a Keystore-backed key, blocked screenshots, no account and no cloud.
+- **Designed directly in Compose.** There is no Figma file.
+- **Sideloaded APK,** so the overlay and notification permissions work without store review.
 
-## If the build fails
-Copy the first red error from the **Build** tab and send it back. Common ones: SDK not installed (Android Studio offers a one-click install), JDK mismatch (use the bundled JDK 17+).
+## Tech
+Kotlin, Jetpack Compose, Room + SQLCipher, WorkManager
 
-## Map
-See `docs/ARCHITECTURE.md`, `docs/SCREEN_CONTRACTS.md`, `docs/ANTIGRAVITY_PROMPT.md`.
+## Run locally
+1. Install Android Studio and clone the repo: `git clone https://github.com/Darshni06/kanraeh`
+2. Open the project, let Gradle sync, and run it on an Android device (it was compiled for API 34).
+3. Grant overlay and usage-access permissions for the avatar companion.
+
+## Status and limitations
+- A running V1 tested on **one Vivo phone**. Background timing is fragile on Vivo, and without the overlay permission the avatar doesn't appear.
+- **No user evaluation, clinician input or ethics review.** No effect on logging, mood or migraine has been measured.
+- It logs low mood but has **no crisis pathway yet**, and the safety wording isn't clinician-reviewed.
+- The knowledge file is a placeholder, so Story Cards show your own counts but not real science explanations.
+- The app lock is off by default, and the doctor PDF is unencrypted once saved.
+- **Next:** a 7-week n-of-1 feasibility pilot, a fixed-time prompt mode for comparison, a crisis pathway and a clinician-reviewed knowledge file.
