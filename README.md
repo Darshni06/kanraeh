@@ -17,7 +17,7 @@ Women with PCOS and migraines are asked to track attacks, cycle, mood, food, wat
 ## Key decisions
 - **Principle-led design.** Fogg's behaviour model shaped one-tap logging and prompts timed to when she is able to answer. The Persuasive Systems Design categories shaped dialogue, credibility and restraint.
 - **Offline by design:** Room with SQLCipher, a Keystore-backed key, blocked screenshots, no account and no cloud.
-- **Designed directly in Compose.** There is no Figma file.
+- **Prototyped in Figma and HTML, then built in Compose.** The app blocks screenshots by design, so visuals come from the prototype and phone photos.
 - **Sideloaded APK,** so the overlay and notification permissions work without store review.
 
 ## Tech
